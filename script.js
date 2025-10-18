@@ -3,22 +3,51 @@ import quotes from './quotes.js';
 const quoteElement = document.getElementById('quote');
 const quoteAuthorElement = document.getElementById('quote-author');
 const generateBth = document.getElementById('generate-bth');
-// quoteElement наследует все методы и свойства HTMLElement, так как является его экземпляром.
-// Аналагично, generateBth наследует все методы и свойства HTMLElement.
+const toggleFavoriteBtn = document.getElementById('toggle-favorite-btn');
+const favoritesContainer = document.getElementById('favorites-container');
+
+let currentQuoteIndex;
 
 function generateRandomQuote() {
-  const randomIndex = Math.floor(Math.random() * quotes.length);
-  const randomQuote = quotes[randomIndex];
+  currentQuoteIndex = Math.floor(Math.random() * quotes.length);
+  const randomQuote = quotes[currentQuoteIndex];
   const {quote, author} = randomQuote;
   quoteElement.textContent = quote;
   quoteAuthorElement.textContent = author;
-  // С помощью точечной нотации мы обращаемся к свойству textContent объекта quoteElement которому наследуется от HTMLElement, 
-  // чтобы установить текстовое содержимое элемента. А затем присваиваем ему значение randomQuote.
+  toggleFavoriteBtn.textContent = randomQuote.isFavorite 
+  ? 'Remove from favorites' 
+  : 'Add to favorites';
+
+  toggleFavoriteBtn.style.display = 'inline-block';
 }
-// Парралелепипед с синей иконкой показывает свойство, а розовый кубик - метод.
+
+
+function toggleFavorite() {
+  const currentQuote = quotes[currentQuoteIndex];
+  currentQuote.isFavorite = !currentQuote.isFavorite;
+  toggleFavoriteBtn.textContent = currentQuote.isFavorite 
+  ? 'Remove from favorites' 
+  : 'Add to favorites';
+
+  if (currentQuote.isFavorite) {
+    const favoriteCard = document.createElement('div');
+    favoriteCard.classList.add('favorite-card');
+    favoriteCard.innerHTML = `
+    <p>${currentQuote.quote}</p>
+    <p class="author">${currentQuote.author}</p>
+    `;
+    favoritesContainer.appendChild(favoriteCard);
+  } else{
+    const favoriteCards = document.querySelectorAll('.favorite-card');
+    favoriteCards.forEach((card) => {
+      if (card.textContent.includes(currentQuote.quote)) {
+        card.remove();
+      }
+    });
+  }
+}
 
 generateBth.addEventListener('click', generateRandomQuote);
-// Благодаря такому наследованию мы можем вызвать метод addEventListener на элементе generateBth, чтобы добавить обработчик события клика.
+toggleFavoriteBtn.addEventListener('click', toggleFavorite)
 
-// generateRandomQuote();
-// При загрузке страницы сразу отображаем случайную цитату.
+// generateRandomQuote()
