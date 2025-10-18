@@ -63,3 +63,16 @@ body {
 .author {
   font-style: italic;
 }
+
+.star-icon {
+  font-size: 35px;
+  cursor: pointer;
+  color: gold;
+  vertical-align: middle;
+  transition: transform 0.5s ease;
+}
+
+.star-icon:active {
+  transform: scale(0.7);
+
+}

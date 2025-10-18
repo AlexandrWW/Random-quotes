@@ -1,4 +1,9 @@
-import quotes from './quotes.js';
+import quotes from './src/quotes.js';
+import { 
+  toggleFavoriteIcon, 
+  showFavoriteCard, 
+  hideFavoriteCard,
+} from './src/favoritesHandler.js';
 
 const quoteElement = document.getElementById('quote');
 const quoteAuthorElement = document.getElementById('quote-author');
@@ -8,15 +13,14 @@ const favoritesContainer = document.getElementById('favorites-container');
 
 let currentQuoteIndex;
 
+
 function generateRandomQuote() {
   currentQuoteIndex = Math.floor(Math.random() * quotes.length);
   const randomQuote = quotes[currentQuoteIndex];
   const {quote, author} = randomQuote;
   quoteElement.textContent = quote;
   quoteAuthorElement.textContent = author;
-  toggleFavoriteBtn.textContent = randomQuote.isFavorite 
-  ? 'Remove from favorites' 
-  : 'Add to favorites';
+toggleFavoriteIcon(randomQuote.isFavorite, toggleFavoriteBtn);
 
   toggleFavoriteBtn.style.display = 'inline-block';
 }
@@ -25,29 +29,25 @@ function generateRandomQuote() {
 function toggleFavorite() {
   const currentQuote = quotes[currentQuoteIndex];
   currentQuote.isFavorite = !currentQuote.isFavorite;
-  toggleFavoriteBtn.textContent = currentQuote.isFavorite 
-  ? 'Remove from favorites' 
-  : 'Add to favorites';
+  toggleFavoriteIcon(currentQuote.isFavorite, toggleFavoriteBtn);
+
 
   if (currentQuote.isFavorite) {
-    const favoriteCard = document.createElement('div');
-    favoriteCard.classList.add('favorite-card');
-    favoriteCard.innerHTML = `
-    <p>${currentQuote.quote}</p>
-    <p class="author">${currentQuote.author}</p>
-    `;
-    favoritesContainer.appendChild(favoriteCard);
-  } else{
-    const favoriteCards = document.querySelectorAll('.favorite-card');
-    favoriteCards.forEach((card) => {
-      if (card.textContent.includes(currentQuote.quote)) {
-        card.remove();
-      }
-    });
+    showFavoriteCard(
+      currentQuote.quote, 
+      currentQuote.author, 
+      favoritesContainer
+    );
+  } else {
+    hideFavoriteCard(currentQuote.quote);
   }
 }
 
+// generateRandomQuote функция позволяет сгенерировать случайную цитату из массива quotes и отобразить ее на странице.
 generateBth.addEventListener('click', generateRandomQuote);
-toggleFavoriteBtn.addEventListener('click', toggleFavorite)
+
+// toggleFavorite меняет статус избранной цитаты и обновляет интерфейс соответственно.
+toggleFavoriteBtn.addEventListener('click', toggleFavorite);
+
 
 // generateRandomQuote()
