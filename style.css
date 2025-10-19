@@ -37,10 +37,6 @@ body {
   transform: scale(1.2);
 }
 
-#toggle-favorite-btn {
- display: none;
-}
-
 .quote {
   font-style: italic;
 }
