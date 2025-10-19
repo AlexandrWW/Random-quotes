@@ -1,5 +1,5 @@
 import { generateRandomInt } from '../utils.js';
-import {handleFavorite,} from './favorites.js';
+import {handleFavorite} from './favorites.js';
 
 
 // Функция generateAndDisplayRandomQuote генерирует случайную цитату и отображает ее на странице.
