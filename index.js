@@ -21,3 +21,5 @@ generateBth.addEventListener('click', () =>
 );
 
 export {favoriteBtn};
+
+
