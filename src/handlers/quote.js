@@ -1,13 +1,11 @@
-import quotes from '../data/quotes.js';
 import { generateRandomInt } from '../utils.js';
 import {handleFavorite,} from './favorites.js';
 
-let currentQuote = null;
 
 // Функция generateAndDisplayRandomQuote генерирует случайную цитату и отображает ее на странице.
-function handleQuote() {
+function handleQuote(quotes, setCurrentQuote) {
   const randomQuote = choseRandomQuote(quotes);
-  currentQuote = randomQuote;
+  setCurrentQuote(randomQuote);
   displayQuote(randomQuote);
 }
 
@@ -28,4 +26,4 @@ function choseRandomQuote(quotes) {
   return quotes[randomIndex];
 }
 
-export {handleQuote, currentQuote};
+export {handleQuote};

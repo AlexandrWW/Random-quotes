@@ -1,4 +1,4 @@
-import {currentQuote} from './quote.js';
+import {currentQuote} from '../../index.js';
 
 const favoritesContainer = document.getElementById('favorites-container');
 const toggleBtn = document.getElementById('toggle-favorite-btn');
@@ -62,6 +62,5 @@ function hideFavoriteCard(text) {
       });
 }
 
-export { 
-  handleFavorite,
+export { handleFavorite,
 };
