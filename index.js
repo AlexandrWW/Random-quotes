@@ -1,6 +1,6 @@
 import quotes from '../src/data/quotes.js';
-import {handleQuote} from './src/handlers/quote.js';
-import {toggleFavorite, hideFavoriteBtn} from './src/handlers/favorites.js';
+import { handleQuote } from './src/handlers/quote.js';
+import { toggleFavorite, hideFavoriteBtn } from './src/handlers/favorites.js';
 
 let currentQuote = null;
 
@@ -11,15 +11,13 @@ function setCurrentQuote(quote) {
 const favoritesContainer = document.getElementById('favorites-container');
 const favoriteBtn = document.getElementById('favorite-btn');
 hideFavoriteBtn(favoriteBtn);
-favoriteBtn.addEventListener('click', () => 
+favoriteBtn.addEventListener('click', () =>
   toggleFavorite(currentQuote, favoriteBtn, favoritesContainer)
 );
 
 const generateBth = document.getElementById('generate-bth');
-generateBth.addEventListener('click', () => 
+generateBth.addEventListener('click', () =>
   handleQuote(quotes, setCurrentQuote)
 );
 
-export {favoriteBtn};
-
-
+export { favoriteBtn };

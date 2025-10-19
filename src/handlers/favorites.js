@@ -1,19 +1,20 @@
-import {favoriteBtn} from '../../index.js';
+import { favoriteBtn } from '../../index.js';
 
 
 function toggleFavorite(quote, btn, container) {
   quote.isFavorite = !quote.isFavorite;
-  const { text, author, isFavorite } = quote;
-  toggleFavoriteBtnIcon(isFavorite, btn);
-
-  if (isFavorite) {
-    showFavoriteCard(text, author, container);
+  toggleFavoriteBtnIcon(quote.isFavorite, btn);
+// quote.isFavorite 
+// ? showFavoriteCard(quote, container) 
+// : hideFavoriteCard(quote.id);
+  if (quote.isFavorite) {
+    showFavoriteCard(quote, container);
   } else {
-    hideFavoriteCard(text);
+    hideFavoriteCard(quote.id);
   }
 }
 
-function handleFavorite(isFavorite){
+function handleFavorite(isFavorite) {
   showFavoriteBtn(favoriteBtn);
   toggleFavoriteBtnIcon(isFavorite, favoriteBtn);
 }
@@ -24,19 +25,21 @@ function toggleFavoriteBtnIcon(isFavorite, el) {
   el.classList.toggle('fa-regular', !isFavorite);
 }
 
-function showFavoriteBtn(btn){
+function showFavoriteBtn(btn) {
   btn.style.display = 'inline-block';
 }
 
-function hideFavoriteBtn(btn){
+function hideFavoriteBtn(btn) {
   btn.style.display = 'none';
 }
 
 
 // Функция showFavoriteCard создает карточку с цитатой и автором, добавляя ее в контейнер для избранных цитат.
-function showFavoriteCard(text, author, container) {
+function showFavoriteCard(quote, container) {
+  const { id, text, author } = quote;
   const favoriteCard = document.createElement('div');
   favoriteCard.classList.add('favorite-card');
+  favoriteCard.dataset.quoteId = id;
   favoriteCard.innerHTML = `
   <p>${text}</p>
   <p class="author">${author}</p>
@@ -45,13 +48,12 @@ function showFavoriteCard(text, author, container) {
 }
 
 // Функция hideFavoriteCard удаляет карточку с цитатой из контейнера для избранных цитат.
-function hideFavoriteCard(text) {
-    const favoriteCards = document.querySelectorAll('.favorite-card');
-    favoriteCards.forEach((card) => {
-      if (card.textContent.includes(text)) {
-        card.remove();
-      }
-      });
+function hideFavoriteCard(id) {
+  const card = document.querySelector(`.favorite-card[data-quote-id="${id}"]`);
+  // card && card.remove();
+  if (card) {
+    card.remove();
+  };
 }
 
-export {handleFavorite, toggleFavorite, hideFavoriteBtn};
+export { handleFavorite, toggleFavorite, hideFavoriteBtn };

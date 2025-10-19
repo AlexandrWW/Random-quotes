@@ -1,5 +1,5 @@
 import { generateRandomInt } from '../utils.js';
-import {handleFavorite} from './favorites.js';
+import { handleFavorite } from './favorites.js';
 
 
 // Функция generateAndDisplayRandomQuote генерирует случайную цитату и отображает ее на странице.
@@ -11,7 +11,7 @@ function handleQuote(quotes, setCurrentQuote) {
 
 // Функция displayQuote отображает цитату и автора на странице, а также показывает кнопку добавления в избранное с правильной иконкой.
 function displayQuote(quote) {
-  const {text, author, isFavorite} = quote;
+  const { text, author, isFavorite } = quote;
   const quoteElement = document.getElementById('quote');
   const quoteAuthorElement = document.getElementById('quote-author');
   quoteElement.textContent = text;
@@ -26,4 +26,4 @@ function choseRandomQuote(quotes) {
   return quotes[randomIndex];
 }
 
-export {handleQuote};
+export { handleQuote };
