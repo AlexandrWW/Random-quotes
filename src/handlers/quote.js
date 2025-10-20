@@ -11,10 +11,13 @@ function handleQuote(quotes, setCurrentQuote) {
 
 // Функция displayQuote отображает цитату и автора на странице, а также показывает кнопку добавления в избранное с правильной иконкой.
 function displayQuote(quote) {
-  const { text, author, isFavorite } = quote;
+  const { id, text, author, isFavorite } = quote;
   const quoteElement = document.getElementById('quote');
+  const quoteTextElement = document.getElementById('quote-text');
   const quoteAuthorElement = document.getElementById('quote-author');
-  quoteElement.textContent = text;
+  // Current quote will have data-current-quote-id attribute
+  quoteElement.dataset.currentQuoteId = id; 
+  quoteTextElement.textContent = text;
   quoteAuthorElement.textContent = author;
   handleFavorite(isFavorite);
 

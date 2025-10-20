@@ -4,15 +4,16 @@ import { toggleFavorite, hideFavoriteBtn } from './src/handlers/favorites.js';
 
 let currentQuote = null;
 
+// Функция setCurrentQuote устанавливает текущую цитату.
 function setCurrentQuote(quote) {
   currentQuote = quote;
 }
 
 const favoritesContainer = document.getElementById('favorites-container');
-const favoriteBtn = document.getElementById('favorite-btn');
-hideFavoriteBtn(favoriteBtn);
-favoriteBtn.addEventListener('click', () =>
-  toggleFavorite(currentQuote, favoriteBtn, favoritesContainer)
+const quoteFavoriteBtn = document.getElementById('quote-favorite-btn');
+hideFavoriteBtn(quoteFavoriteBtn);
+quoteFavoriteBtn.addEventListener('click', () =>
+  toggleFavorite(currentQuote, quoteFavoriteBtn, favoritesContainer)
 );
 
 const generateBth = document.getElementById('generate-bth');
@@ -20,4 +21,4 @@ generateBth.addEventListener('click', () =>
   handleQuote(quotes, setCurrentQuote)
 );
 
-export { favoriteBtn };
+export { quoteFavoriteBtn };
