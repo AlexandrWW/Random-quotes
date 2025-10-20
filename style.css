@@ -70,11 +70,6 @@ body {
   font-style: italic;
 }
 
-.quote-text::before,
-.quote-text::after {
-  content: '"';
-}
-
 .quote-author{
   font-weight: bold;
 }
