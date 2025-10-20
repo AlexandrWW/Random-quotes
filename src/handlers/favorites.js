@@ -69,3 +69,4 @@ function removeFavoriteCard(id) {
 }
 
 export { handleFavorite, toggleFavorite, hideFavoriteBtn };
+  
