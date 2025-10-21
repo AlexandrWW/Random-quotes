@@ -3,8 +3,11 @@ import { handleFavorite } from './favorites.js';
 
 
 // Функция generateAndDisplayRandomQuote генерирует случайную цитату и отображает ее на странице.
-function handleQuote(quotes, setCurrentQuote) {
+function handleQuote(quotes, favoriteQuotes, setCurrentQuote) {
   const randomQuote = choseRandomQuote(quotes);
+  if (favoriteQuotes.find(quote => quote.id === randomQuote.id)) {
+    randomQuote.isFavorite = true
+  }
   setCurrentQuote(randomQuote);
   displayQuote(randomQuote);
 }
@@ -29,4 +32,8 @@ function choseRandomQuote(quotes) {
   return quotes[randomIndex];
 }
 
-export { handleQuote };
+function findQuoteById(quotes, id) {
+  return quotes.find(quote => quote.id === id);
+}
+
+export { handleQuote, displayQuote, findQuoteById };
