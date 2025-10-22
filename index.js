@@ -1,63 +1,79 @@
 import quotes from '../src/data/quotes.js';
-import { handleQuote, displayQuote, findQuoteById } from './src/handlers/quote.js';
-import { toggleFavorite, hideFavoriteBtn, showFavoriteCard } from './src/handlers/favorites.js';
+import { displayCurrentQuote } from './src/handlers/currentQuote.js';
+import { hideFavoriteBtn, showFavoriteCard, toggleFavoriteCard, showFavoriteBtn, removeFavoriteCard, } from './src/handlers/favorites.js';
 import { localStorageSetItem, localStorageGetItem } from './src/utils/localStorage.js';
+import { getRandomQuote } from './src/handlers/randomQuote.js';
+import { removeObjectFromArrayById } from './src/utils/array.js';
 
 const CURRENT_QUOTE_KEY = 'currentQuote'
 const FAVORITE_QUOTES_KEY = 'favoriteQuotes'
 
+const randomQuoteBtn = document.getElementById('random-quote-bth');
+const favoritesContainer = document.getElementById('favorites-container');
+const quoteFavoriteBtn = document.getElementById('quote-favorite-btn');
+
 let currentQuote = null;
 const favoriteQuotes = [];
 
-// Функция setCurrentQuote устанавливает текущую цитату и сохраняет ее в localStorage.
-function setCurrentQuote(quote, shouldToggleIsFavorite = false) {
-  if (shouldToggleIsFavorite) {
-    quote.isFavorite = !quote.isFavorite
-    if (quote.isFavorite) {
-      favoriteQuotes.push({...quote});
+
+  function removeFavoriteQuote(id){
+
+    if (currentQuote.id === id) {
+    toggleCurrentQuote()
     } else {
-      const index = favoriteQuotes.findIndex((favoriteQuote) => favoriteQuote.id === quote.id)
-      if (index !== -1) {
-        favoriteQuotes.splice(index, 1);
-      }
+      removeObjectFromArrayById(favoriteQuotes, id);
+      removeFavoriteCard(id);
+      // const currentQuote = document.querySelector('[data-current-quote-id]')
+      // const currentQuoteId = currentQuote.dataset.currentQuoteId;
+      localStorageSetItem(FAVORITE_QUOTES_KEY, favoriteQuotes);
     }
-    localStorageSetItem(FAVORITE_QUOTES_KEY, favoriteQuotes)
-  };
-  currentQuote = quote;
-  localStorageSetItem(CURRENT_QUOTE_KEY, currentQuote);
+  }
+
+function toggleCurrentQuote() {
+    currentQuote.isFavorite = !currentQuote.isFavorite;
+    showFavoriteBtn(currentQuote.isFavorite);
+    localStorageSetItem(CURRENT_QUOTE_KEY, currentQuote);
+
+    if (currentQuote.isFavorite) {
+      favoriteQuotes.push({...currentQuote});
+    } else {
+        removeObjectFromArrayById(favoriteQuotes, currentQuote.id);
+      }
+    toggleFavoriteCard(currentQuote, favoritesContainer);
+    localStorageSetItem(FAVORITE_QUOTES_KEY, favoriteQuotes);
 }
 
-const favoritesContainer = document.getElementById('favorites-container');
-const quoteFavoriteBtn = document.getElementById('quote-favorite-btn');
-hideFavoriteBtn(quoteFavoriteBtn);
-quoteFavoriteBtn.addEventListener('click', () =>
-  toggleFavorite(currentQuote, setCurrentQuote, quoteFavoriteBtn, favoritesContainer)
-);
 
-const generateBth = document.getElementById('generate-bth');
-generateBth.addEventListener('click', () =>
-  handleQuote(quotes, favoriteQuotes, setCurrentQuote)
+function setCurrentQuote(quote) {
+  currentQuote = {...quote};
+  currentQuote.isFavorite = !!favoriteQuotes.find(
+    favoriteQuote => favoriteQuote.id === currentQuote.id
+  );
+
+  displayCurrentQuote(currentQuote);
+  showFavoriteBtn(currentQuote.isFavorite);
+  }
+hideFavoriteBtn(quoteFavoriteBtn);
+quoteFavoriteBtn.addEventListener('click', toggleCurrentQuote)
+randomQuoteBtn.addEventListener('click', () => setCurrentQuote(getRandomQuote())
 );
 
 // Функция init инициализирует приложение при загрузке страницы, загружая текущую цитату из localStorage, если она там есть.
 function init() {
-  const currentQuoteFromStorage = localStorageGetItem(CURRENT_QUOTE_KEY);
-  if (currentQuoteFromStorage) {
-    displayQuote(currentQuoteFromStorage)
-    const quote = findQuoteById(quotes, currentQuoteFromStorage.id);
-    quote.isFavorite = currentQuoteFromStorage.isFavorite;
-    currentQuote = quote;
-  }
-
-  const favoriteQuotesFromStorage = localStorageGetItem(FAVORITE_QUOTES_KEY)
+    const favoriteQuotesFromStorage = localStorageGetItem(FAVORITE_QUOTES_KEY)
   if(favoriteQuotesFromStorage){
   favoriteQuotesFromStorage.forEach(quote => {
     favoriteQuotes.push(quote)
-    showFavoriteCard(quote, setCurrentQuote, favoritesContainer)
+    showFavoriteCard(quote, favoritesContainer)
   });
 }
+
+  const currentQuoteFromStorage = localStorageGetItem(CURRENT_QUOTE_KEY);
+  if (currentQuoteFromStorage) {
+    setCurrentQuote(currentQuoteFromStorage);
+  }
 }
 
 window.addEventListener('load', init);
 
-export { quoteFavoriteBtn };
+export { quoteFavoriteBtn, removeFavoriteQuote };
